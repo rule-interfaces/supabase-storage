@@ -90,6 +90,7 @@ extension SupabaseStorageContracts.API.Object.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
+        HTTP.Segments.Except("storage/v1/object/list-v2/{}", "storage/v1/object/list/{}", "storage/v1/object/sign/{}")
         "storage/v1/object"
         \.bucketName
         HTTP.Segments.Reserved<String>()

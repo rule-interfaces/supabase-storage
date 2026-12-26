@@ -34,7 +34,7 @@
             Self.record("SupabaseStorageContracts.API.Object.Public.Head.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Object.Public.Head.route) }
             Self.record("SupabaseStorageContracts.API.Object.DeleteBucketNameRequest.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Object.DeleteBucketNameRequest.route) }
             Self.record("SupabaseStorageContracts.API.Object.Get.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Object.Get.route) }
-            Self.record("SupabaseStorageContracts.API.Object.Create.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Object.Create.route) }
+            Self.record("SupabaseStorageContracts.API.Object.Create.route", expected: 3) { Benchmark.consume(SupabaseStorageContracts.API.Object.Create.route) }
             Self.record("SupabaseStorageContracts.API.Object.Update.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Object.Update.route) }
             Self.record("SupabaseStorageContracts.API.Object.DeleteBucketNameObjectName.route", expected: 2) {
                 Benchmark.consume(SupabaseStorageContracts.API.Object.DeleteBucketNameObjectName.route)
@@ -101,12 +101,12 @@
             }
             Self.record("SupabaseStorageContracts.API.Upload.Resumable.CreateHeaders.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.CreateHeaders.route) }
             Self.record("SupabaseStorageContracts.API.Upload.Resumable.Options.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.Options.route) }
-            Self.record("SupabaseStorageContracts.API.Upload.Resumable.CreateUploadId.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.CreateUploadId.route) }
+            Self.record("SupabaseStorageContracts.API.Upload.Resumable.CreateUploadId.route", expected: 3) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.CreateUploadId.route) }
             Self.record("SupabaseStorageContracts.API.Upload.Resumable.Replace.route", expected: 3) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.Replace.route) }
             Self.record("SupabaseStorageContracts.API.Upload.Resumable.Update.route", expected: 3) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.Update.route) }
             Self.record("SupabaseStorageContracts.API.Upload.Resumable.Delete.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.Delete.route) }
             Self.record("SupabaseStorageContracts.API.Upload.Resumable.Head.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.Head.route) }
-            Self.record("SupabaseStorageContracts.API.Upload.Resumable.OptionsUploadId.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.OptionsUploadId.route) }
+            Self.record("SupabaseStorageContracts.API.Upload.Resumable.OptionsUploadId.route", expected: 3) { Benchmark.consume(SupabaseStorageContracts.API.Upload.Resumable.OptionsUploadId.route) }
             Self.record("SupabaseStorageContracts.API.Render.Image.Authenticated.Get.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Render.Image.Authenticated.Get.route) }
             Self.record("SupabaseStorageContracts.API.Render.Image.Sign.Get.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Render.Image.Sign.Get.route) }
             Self.record("SupabaseStorageContracts.API.Render.Image.Public.Get.route", expected: 2) { Benchmark.consume(SupabaseStorageContracts.API.Render.Image.Public.Get.route) }

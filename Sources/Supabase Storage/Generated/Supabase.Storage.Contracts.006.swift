@@ -75,14 +75,13 @@ extension SupabaseStorageContracts.API.Object.Copy.Reply {
         @Named("Key")
         public var key: String
         @Named("Id")
-        public var id: String?
+        public var id2: String?
         public var name: String?
         public var bucketId: String?
         public var owner: String?
         public var ownerId: String?
         public var version: String?
-        @Named("id")
-        public var id2: String?
+        public var id: String?
         public var updatedAt: String?
         public var createdAt: String?
         public var lastAccessedAt: String?
@@ -92,13 +91,13 @@ extension SupabaseStorageContracts.API.Object.Copy.Reply {
 
         public init(
             key: String,
-            id: String? = nil,
+            id2: String? = nil,
             name: String? = nil,
             bucketId: String? = nil,
             owner: String? = nil,
             ownerId: String? = nil,
             version: String? = nil,
-            id2: String? = nil,
+            id: String? = nil,
             updatedAt: String? = nil,
             createdAt: String? = nil,
             lastAccessedAt: String? = nil,
@@ -107,13 +106,13 @@ extension SupabaseStorageContracts.API.Object.Copy.Reply {
             buckets: SupabaseStorageContracts.API.Object.Copy.Reply.Create.Buckets? = nil
         ) {
             self.key = key
-            self.id = id
+            self.id2 = id2
             self.name = name
             self.bucketId = bucketId
             self.owner = owner
             self.ownerId = ownerId
             self.version = version
-            self.id2 = id2
+            self.id = id
             self.updatedAt = updatedAt
             self.createdAt = createdAt
             self.lastAccessedAt = lastAccessedAt

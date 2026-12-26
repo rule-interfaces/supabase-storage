@@ -128,12 +128,12 @@ extension SupabaseStorageContracts.API.Object.Sign.Reply {
         public var path: String
         public var error: String?
         @Named("signedURL")
-        public var signedURL: String?
+        public var signedUrl: String?
 
-        public init(path: String, error: String? = nil, signedURL: String? = nil) {
+        public init(path: String, error: String? = nil, signedUrl: String? = nil) {
             self.path = path
             self.error = error
-            self.signedURL = signedURL
+            self.signedUrl = signedUrl
         }
     }
 }
@@ -142,10 +142,10 @@ extension SupabaseStorageContracts.API.Object.Sign.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CreateBucketNameObjectName: Hashable, Sendable, JSON.Coded {
         @Named("signedURL")
-        public var signedURL: String
+        public var signedUrl: String
 
-        public init(signedURL: String) {
-            self.signedURL = signedURL
+        public init(signedUrl: String) {
+            self.signedUrl = signedUrl
         }
     }
 }

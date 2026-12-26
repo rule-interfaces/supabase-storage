@@ -85,6 +85,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.CreateUploadId: HTTP.Ope
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
+        HTTP.Segments.Except("storage/v1/upload/resumable/sign")
         "storage/v1/upload/resumable"
         \.uploadId
         HTTP.Header.record(SupabaseStorageContracts.API.Upload.Resumable.Request.CreateUploadIdHeaders.self)
@@ -173,6 +174,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.OptionsUploadId: HTTP.Op
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .options
+        HTTP.Segments.Except("storage/v1/upload/resumable/sign")
         "storage/v1/upload/resumable"
         \.uploadId
     }
