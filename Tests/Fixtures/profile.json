@@ -1,0 +1,4939 @@
+{
+  "namespace": "Supabase.Storage",
+  "module": "Supabase Storage",
+  "operations": {
+    "PUT /bucket/{bucketId}": "update",
+    "POST /object/{bucketName}/{objectName}": "create",
+    "PUT /object/{bucketName}/{objectName}": "update",
+    "POST /object/sign/{bucketName}": "create",
+    "POST /object/sign/{bucketName}/{objectName}": "create",
+    "POST /object/upload/sign/{bucketName}/{objectName}": "create",
+    "PUT /object/upload/sign/{bucketName}/{objectName}": "upload",
+    "POST /object/list/{bucketName}": "list",
+    "POST /object/list-v2/{bucketName}": "list",
+    "POST /upload/resumable/{uploadId}": "create",
+    "POST /upload/resumable/sign/{uploadId}": "create",
+    "GET /iceberg/v1/{prefix}/namespaces": "list",
+    "GET /iceberg/v1/{prefix}/namespaces/{namespace}/tables": "list",
+    "POST /vector/CreateIndex": "create",
+    "POST /vector/DeleteIndex": "delete",
+    "POST /vector/ListIndexes": "list",
+    "POST /vector/GetIndex": "get",
+    "POST /vector/CreateVectorBucket": "create",
+    "POST /vector/DeleteVectorBucket": "delete",
+    "POST /vector/ListVectorBuckets": "list",
+    "POST /vector/GetVectorBucket": "get",
+    "POST /vector/PutVectors": "update",
+    "POST /vector/QueryVectors": "query",
+    "POST /vector/DeleteVectors": "delete",
+    "POST /vector/ListVectors": "list",
+    "POST /vector/GetVectors": "get"
+  },
+  "steps": {
+    "/bucket": "buckets",
+    "/bucket/{bucketId}": "bucket",
+    "/iceberg/bucket/{bucketName}": "bucket",
+    "/upload/resumable/{uploadId}": "resumable",
+    "/upload/resumable/sign/{uploadId}": "sign",
+    "/object/{bucketName}": "objects",
+    "/object/upload/sign/{bucketName}/{objectName}": "sign"
+  },
+  "types": {},
+  "corrections": {
+    "servers": [
+      {
+        "url": "https://{project}.supabase.co/storage/v1",
+        "variables": {
+          "project": {
+            "default": "abcdefghijklmnopqrst"
+          }
+        }
+      }
+    ],
+    "paths": {
+      "/upload/resumable/": null,
+      "/upload/resumable/{*}": null,
+      "/upload/resumable/sign/": null,
+      "/upload/resumable/sign/{*}": null,
+      "/bucket/": null,
+      "/object/{bucketName}/{*}": null,
+      "/object/authenticated/{bucketName}/{*}": null,
+      "/object/upload/sign/{bucketName}/{*}": null,
+      "/object/sign/{bucketName}/{*}": null,
+      "/object/info/authenticated/{bucketName}/{*}": null,
+      "/object/info/{bucketName}/{*}": null,
+      "/object/public/{bucketName}/{*}": null,
+      "/object/info/public/{bucketName}/{*}": null,
+      "/render/image/authenticated/{bucketName}/{*}": null,
+      "/render/image/sign/{bucketName}/{*}": null,
+      "/render/image/public/{bucketName}/{*}": null,
+      "/s3/{Bucket}/{*}": null,
+      "/s3/{Bucket}": null,
+      "/s3/{Bucket}/": null,
+      "/s3/": null,
+      "/cdn/{bucketName}/{*}": null,
+      "/health/": null,
+      "/upload/resumable": {
+        "post": {
+          "summary": "Handle POST request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Successful reply",
+              "headers": {
+                "Location": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Defer-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Metadata",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Concat",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "options": {
+          "summary": "Handle OPTIONS request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "description": "Handle OPTIONS request for TUS Resumable uploads",
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Tus-Version": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Resumable": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Extension": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Max-Size": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/upload/resumable/{uploadId}": {
+        "post": {
+          "summary": "Handle POST request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Defer-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Metadata",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Concat",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Successful reply",
+              "headers": {
+                "Location": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Handle PUT request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Offset",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/offset+octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "summary": "Handle PATCH request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Offset",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/offset+octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "summary": "Handle HEAD request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "headers": {
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Length": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Metadata": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Handle DELETE request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply"
+            }
+          }
+        },
+        "options": {
+          "summary": "Handle OPTIONS request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "description": "Handle OPTIONS request for TUS Resumable uploads",
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Tus-Version": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Resumable": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Extension": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Max-Size": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/upload/resumable/sign": {
+        "post": {
+          "summary": "Handle POST request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "responses": {
+            "201": {
+              "description": "Successful reply",
+              "headers": {
+                "Location": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Defer-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Metadata",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Concat",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "options": {
+          "summary": "Handle OPTIONS request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "description": "Handle OPTIONS request for TUS Resumable uploads",
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Tus-Version": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Resumable": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Extension": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Max-Size": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "/upload/resumable/sign/{uploadId}": {
+        "post": {
+          "summary": "Handle POST request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Defer-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Metadata",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Concat",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Successful reply",
+              "headers": {
+                "Location": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Handle PUT request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Offset",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/offset+octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "summary": "Handle PATCH request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Upload-Offset",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "Upload-Length",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/offset+octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "summary": "Handle HEAD request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "headers": {
+                "Upload-Offset": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Length": {
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Upload-Metadata": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Upload-Expires": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Handle DELETE request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Tus-Resumable",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply"
+            }
+          }
+        },
+        "options": {
+          "summary": "Handle OPTIONS request for TUS Resumable uploads",
+          "tags": [
+            "resumable"
+          ],
+          "description": "Handle OPTIONS request for TUS Resumable uploads",
+          "parameters": [
+            {
+              "name": "uploadId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-signature",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful reply",
+              "headers": {
+                "Tus-Version": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Resumable": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Extension": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Tus-Max-Size": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/bucket": {
+        "head": null,
+        "post": {
+          "summary": "Create a bucket",
+          "tags": [
+            "bucket"
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "avatars"
+                    },
+                    "id": {
+                      "type": "string",
+                      "example": "avatars"
+                    },
+                    "public": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "STANDARD",
+                        "ANALYTICS"
+                      ]
+                    },
+                    "file_size_limit": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ],
+                      "nullable": true
+                    },
+                    "allowed_mime_types": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": [
+                        "image/png",
+                        "image/jpg"
+                      ]
+                    },
+                    "versioning_status": {
+                      "type": "string",
+                      "enum": [
+                        "DISABLED",
+                        "ENABLED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "Successful response",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "example": "avatars"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                }
+              }
+            },
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        },
+        "get": {
+          "summary": "Gets all buckets",
+          "tags": [
+            "bucket"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "example": 10,
+              "in": "query",
+              "name": "limit",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 0,
+              "in": "query",
+              "name": "offset",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "name",
+                  "created_at",
+                  "updated_at"
+                ]
+              },
+              "in": "query",
+              "name": "sortColumn",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "in": "query",
+              "name": "sortOrder",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "my-bucket",
+              "in": "query",
+              "name": "search",
+              "required": false
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "Successful response",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "owner": {
+                          "type": "string"
+                        },
+                        "owner_id": {
+                          "type": "string"
+                        },
+                        "public": {
+                          "type": "boolean"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "STANDARD",
+                            "ANALYTICS"
+                          ]
+                        },
+                        "file_size_limit": {
+                          "type": [
+                            "null",
+                            "integer"
+                          ]
+                        },
+                        "allowed_mime_types": {
+                          "type": [
+                            "null",
+                            "array"
+                          ],
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false,
+                      "title": "bucketSchema",
+                      "example": {
+                        "id": "bucket2",
+                        "name": "bucket2",
+                        "public": false,
+                        "file_size_limit": 1000000,
+                        "allowed_mime_types": [
+                          "image/png",
+                          "image/jpeg"
+                        ],
+                        "owner": "4d56e902-f0a0-4662-8448-a4d9e643c142",
+                        "created_at": "2021-02-17T04:43:32.770206+00:00",
+                        "updated_at": "2021-02-17T04:43:32.770206+00:00"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "id": "avatars",
+                      "type": "STANDARD",
+                      "name": "avatars",
+                      "owner": "4d56e902-f0a0-4662-8448-a4d9e643c142",
+                      "public": false,
+                      "file_size_limit": 1000000,
+                      "allowed_mime_types": [
+                        "image/png",
+                        "image/jpeg"
+                      ],
+                      "created_at": "2021-02-17T04:43:32.770206+00:00",
+                      "updated_at": "2021-02-17T04:43:32.770206+00:00"
+                    }
+                  ]
+                }
+              }
+            },
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/bucket/{bucketId}/empty": {
+        "post": {
+          "parameters": [
+            {
+              "name": "bucketId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "/bucket/{bucketId}": {
+        "head": null,
+        "get": {
+          "parameters": [
+            {
+              "name": "bucketId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "file_size_limit": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ],
+                      "nullable": true
+                    },
+                    "versioning_status": {
+                      "type": "string",
+                      "enum": [
+                        "ENABLED",
+                        "SUSPENDED"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "parameters": [
+            {
+              "name": "bucketId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "/object/{bucketName}/{objectName}": {
+        "delete": {
+          "summary": "Delete an object",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "Successful response",
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string",
+                        "example": "Successfully deleted"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "summary": "Get object",
+          "tags": [
+            "object"
+          ],
+          "description": "Serve objects",
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "download",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Default Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Update the object at an existing key",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "x-robots-tag",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      },
+                      "Key": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Key"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cacheControl": {
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "contentEncoding": {
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "summary": "Retrieve object info",
+          "tags": [
+            "object"
+          ],
+          "description": "Head object info",
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Default Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "headers": {
+                "ETag": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Last-Modified": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Length": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Type": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Cache-Control": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Upload a new object",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "x-robots-tag",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      },
+                      "Key": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Key"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cacheControl": {
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "contentEncoding": {
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/{bucketName}": {
+        "delete": {
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "/object/authenticated/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Retrieve an object",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "download",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "summary": "Retrieve object info",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "headers": {
+                "ETag": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Last-Modified": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Length": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Type": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Cache-Control": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/upload/sign/{bucketName}/{objectName}": {
+        "post": {
+          "summary": "Generate a presigned url to upload an object",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "x-upsert",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "x-metadata",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "token": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "token"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Uploads an object via a presigned URL",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJidWNrZXQyL3B1YmxpYy9zYWRjYXQtdXBsb2FkMjMucG5nIiwiaWF0IjoxNjE3NzI2MjczLCJleHAiOjE2MTc3MjcyNzN9.uBQcXzuvXxfw-9WgzWMBfE_nR3VOgpvfZe032sfLSSk",
+              "in": "query",
+              "name": "token",
+              "required": true
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "x-robots-tag",
+              "in": "header",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "Key": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Key"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cacheControl": {
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "contentEncoding": {
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/sign/{bucketName}/{objectName}": {
+        "post": {
+          "summary": "Generate a presigned url to retrieve an object",
+          "tags": [
+            "object"
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "expiresIn": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "example": 60000
+                    },
+                    "transform": {
+                      "type": "object",
+                      "properties": {
+                        "height": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "example": 100
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "example": 100
+                        },
+                        "resize": {
+                          "type": "string",
+                          "enum": [
+                            "cover",
+                            "contain",
+                            "fill"
+                          ]
+                        },
+                        "format": {
+                          "type": "string",
+                          "enum": [
+                            "origin",
+                            "avif",
+                            "webp"
+                          ]
+                        },
+                        "quality": {
+                          "type": "integer",
+                          "minimum": 20,
+                          "maximum": 100
+                        }
+                      }
+                    },
+                    "versionId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "expiresIn"
+                  ]
+                }
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "Successful response",
+                    "type": "object",
+                    "properties": {
+                      "signedURL": {
+                        "type": "string",
+                        "example": "/object/sign/avatars/folder/cat.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhdmF0YXJzL2ZvbGRlci9jYXQucG5nIiwiaWF0IjoxNjE3NzI2MjczLCJleHAiOjE2MTc3MjcyNzN9.s7Gt8ME80iREVxPhH01ZNv8oUn4XtaWsmiQ5csiUHn4"
+                      }
+                    },
+                    "required": [
+                      "signedURL"
+                    ]
+                  }
+                }
+              }
+            },
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "summary": "Retrieve an object via a presigned URL",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "string"
+              },
+              "examples": {
+                "filename.jpg": {
+                  "value": "filename.jpg"
+                },
+                "example2": {
+                  "value": null
+                }
+              },
+              "in": "query",
+              "name": "download",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJidWNrZXQyL3B1YmxpYy9zYWRjYXQtdXBsb2FkMjMucG5nIiwiaWF0IjoxNjE3NzI2MjczLCJleHAiOjE2MTc3MjcyNzN9.uBQcXzuvXxfw-9WgzWMBfE_nR3VOgpvfZe032sfLSSk",
+              "in": "query",
+              "name": "token",
+              "required": true
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/sign/{bucketName}": {
+        "post": {
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "/object/move": {
+        "post": {
+          "parameters": []
+        }
+      },
+      "/object/list-v2/{bucketName}": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "folders": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/objectEntry"
+                        }
+                      },
+                      "objects": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/objectEntry"
+                        }
+                      },
+                      "hasNext": {
+                        "type": "boolean"
+                      },
+                      "nextCursor": {
+                        "type": "string"
+                      },
+                      "nextCursorKey": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "folders",
+                      "objects",
+                      "hasNext"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/list/{bucketName}": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": null,
+                    "items": {
+                      "type": null,
+                      "properties": null,
+                      "required": null,
+                      "additionalProperties": null,
+                      "example": null,
+                      "$ref": "#/components/schemas/objectEntry"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/info/authenticated/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Retrieve object info",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/objectInfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/info/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Retrieve object info",
+          "tags": [
+            "object"
+          ],
+          "description": "Object Info",
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Default Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/objectInfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/copy": {
+        "post": {
+          "parameters": []
+        }
+      },
+      "/object/public/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Retrieve an object from a public bucket",
+          "tags": [
+            "object"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "string"
+              },
+              "examples": {
+                "filename.jpg": {
+                  "value": "filename.jpg"
+                },
+                "example2": {
+                  "value": null
+                }
+              },
+              "in": "query",
+              "name": "download",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "summary": "Get object info",
+          "tags": [
+            "object"
+          ],
+          "description": "returns object info",
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Default Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "headers": {
+                "ETag": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Last-Modified": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Length": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Type": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Cache-Control": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/object/info/public/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Get object info",
+          "tags": [
+            "object"
+          ],
+          "description": "returns object info",
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "versionId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Default Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/objectInfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/render/image/authenticated/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Render an authenticated image with the given transformations",
+          "tags": [
+            "transformation"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "filename.png",
+              "in": "query",
+              "name": "download",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/render/image/sign/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Render an authenticated image with the given transformations",
+          "tags": [
+            "transformation"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJidWNrZXQyL3B1YmxpYy9zYWRjYXQtdXBsb2FkMjMucG5nIiwiaWF0IjoxNjE3NzI2MjczLCJleHAiOjE2MTc3MjcyNzN9.uBQcXzuvXxfw-9WgzWMBfE_nR3VOgpvfZe032sfLSSk",
+              "in": "query",
+              "name": "token",
+              "required": true
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "filename.png",
+              "in": "query",
+              "name": "download",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/render/image/public/{bucketName}/{objectName}": {
+        "get": {
+          "summary": "Render a public image with the given transformations",
+          "tags": [
+            "transformation"
+          ],
+          "parameters": [
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "height",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "example": 100,
+              "in": "query",
+              "name": "width",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "fill"
+                ]
+              },
+              "in": "query",
+              "name": "resize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "origin",
+                  "avif",
+                  "webp"
+                ]
+              },
+              "in": "query",
+              "name": "format",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 100
+              },
+              "in": "query",
+              "name": "quality",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "example": "filename.png",
+              "in": "query",
+              "name": "download",
+              "required": false
+            },
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "responses": {
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            },
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/cdn/{bucketName}/{objectName}": {
+        "delete": {
+          "summary": "Purge cache for an object",
+          "tags": [
+            "cdn"
+          ],
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "objectName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "Successful response",
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string",
+                        "example": "success"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "4XX": {
+              "description": "Error response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/def-1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/health": {
+        "head": null,
+        "get": {
+          "summary": "healthcheck",
+          "tags": [
+            "health"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "healthy": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "healthy"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/iceberg/bucket": {
+        "head": null,
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/analyticsBucket"
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        },
+        "get": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/analyticsBucket"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/iceberg/bucket/{bucketName}": {
+        "delete": {
+          "parameters": [
+            {
+              "name": "bucketName",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/iceberg/v1/config": {
+        "head": null,
+        "get": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "overrides": {
+                        "type": "object",
+                        "properties": {
+                          "warehouse": {
+                            "type": "string"
+                          },
+                          "prefix": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "defaults": {
+                        "type": "object",
+                        "additionalProperties": true
+                      },
+                      "endpoints": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/iceberg/v1/{prefix}/namespaces": {
+        "head": null,
+        "post": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/namespaceMetadata"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "parameters": [
+            {
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "name": "pageToken",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "number"
+              },
+              "in": "query",
+              "name": "pageSize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "name": "parent",
+              "required": false
+            },
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "namespaces": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "next-page-token": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "namespaces"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/iceberg/v1/{prefix}/namespaces/{namespace}": {
+        "head": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "Successful reply"
+            }
+          }
+        },
+        "get": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/namespaceMetadata"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "Successful reply"
+            }
+          }
+        }
+      },
+      "/iceberg/v1/{prefix}/namespaces/{namespace}/tables": {
+        "head": null,
+        "post": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "additionalProperties": null,
+                    "$ref": "#/components/schemas/tableResult"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "parameters": [
+            {
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "name": "pageToken",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "number"
+              },
+              "in": "query",
+              "name": "pageSize",
+              "required": false
+            },
+            {
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "name": "parent",
+              "required": false
+            },
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": null,
+                    "properties": {
+                      "identifiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "namespace": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "namespace",
+                            "name"
+                          ]
+                        }
+                      },
+                      "next-page-token": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "identifiers"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/iceberg/v1/{prefix}/namespaces/{namespace}/tables/{table}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "table",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "additionalProperties": null,
+                    "$ref": "#/components/schemas/tableResult"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "head": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "table",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "Successful reply"
+            }
+          }
+        },
+        "delete": {
+          "parameters": [
+            {
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false",
+                  "True",
+                  "False"
+                ],
+                "default": "false"
+              },
+              "in": "query",
+              "name": "purgeRequested",
+              "required": false,
+              "description": "If true, the table will be permanently deleted"
+            },
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "table",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": null,
+            "204": {
+              "description": "Successful reply"
+            }
+          }
+        },
+        "post": {
+          "parameters": [
+            {
+              "name": "prefix",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "namespace",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "table",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "additionalProperties": null,
+                    "$ref": "#/components/schemas/tableResult"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/vector/CreateIndex": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply"
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/DeleteIndex": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply"
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/ListIndexes": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "indexes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "indexName": {
+                              "type": "string"
+                            },
+                            "vectorBucketName": {
+                              "type": "string"
+                            },
+                            "creationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          },
+                          "required": [
+                            "indexName"
+                          ]
+                        }
+                      },
+                      "nextToken": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "indexes"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/GetIndex": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "index": {
+                        "type": "object",
+                        "properties": {
+                          "indexName": {
+                            "type": "string"
+                          },
+                          "dataType": {
+                            "type": "string"
+                          },
+                          "dimension": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "distanceMetric": {
+                            "type": "string"
+                          },
+                          "metadataConfiguration": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "vectorBucketName": {
+                            "type": "string"
+                          },
+                          "creationTime": {
+                            "type": "string"
+                          },
+                          "indexArn": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "indexName"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "index"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/CreateVectorBucket": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply"
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/DeleteVectorBucket": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply"
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/ListVectorBuckets": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "vectorBuckets": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "vectorBucketName": {
+                              "type": "string"
+                            },
+                            "creationTime": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          },
+                          "required": [
+                            "vectorBucketName"
+                          ]
+                        }
+                      },
+                      "nextToken": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "vectorBuckets"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/GetVectorBucket": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "vectorBucket": {
+                        "type": "object",
+                        "properties": {
+                          "vectorBucketName": {
+                            "type": "string"
+                          },
+                          "creationTime": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        },
+                        "required": [
+                          "vectorBucketName"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "vectorBucket"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/PutVectors": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply"
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/QueryVectors": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "vectors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "distance": {
+                              "type": "number"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "float32": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "float32"
+                              ]
+                            },
+                            "metadata": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          },
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      },
+                      "distanceMetric": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "vectors"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/DeleteVectors": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply"
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/ListVectors": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "vectors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "float32": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "float32"
+                              ]
+                            },
+                            "metadata": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          },
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      },
+                      "nextToken": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "vectors"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      },
+      "/vector/GetVectors": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "Successful reply",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "vectors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "float32": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "float32"
+                              ]
+                            },
+                            "metadata": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          },
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "vectors"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "parameters": []
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "objectInfo": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string",
+              "nullable": true
+            },
+            "bucket_id": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            },
+            "content_type": {
+              "type": "string",
+              "nullable": true
+            },
+            "cache_control": {
+              "type": "string",
+              "nullable": true
+            },
+            "content_encoding": {
+              "type": "string",
+              "nullable": true
+            },
+            "etag": {
+              "type": "string",
+              "nullable": true
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": true,
+              "nullable": true
+            },
+            "last_modified": {
+              "type": "string",
+              "nullable": true
+            },
+            "created_at": {
+              "type": "string",
+              "nullable": true
+            },
+            "archived_at": {
+              "type": "string",
+              "nullable": true
+            },
+            "is_delete_marker": {
+              "type": "boolean",
+              "nullable": true
+            },
+            "is_versioned": {
+              "type": "boolean",
+              "nullable": true
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "title": "Object information"
+        },
+        "objectEntry": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "bucket_id": {
+              "type": "string"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "owner_id": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updated_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "created_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last_accessed_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "metadata": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "user_metadata": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "buckets": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "owner_id": {
+                  "type": "string"
+                },
+                "public": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "STANDARD",
+                    "ANALYTICS"
+                  ]
+                },
+                "file_size_limit": {
+                  "type": [
+                    "null",
+                    "integer"
+                  ]
+                },
+                "allowed_mime_types": {
+                  "type": [
+                    "null",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "example": {
+                "id": "bucket2",
+                "name": "bucket2",
+                "public": false,
+                "file_size_limit": 1000000,
+                "allowed_mime_types": [
+                  "image/png",
+                  "image/jpeg"
+                ],
+                "owner": "4d56e902-f0a0-4662-8448-a4d9e643c142",
+                "created_at": "2021-02-17T04:43:32.770206+00:00",
+                "updated_at": "2021-02-17T04:43:32.770206+00:00"
+              }
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "example": {
+            "name": "folder/cat.png",
+            "bucket_id": "avatars",
+            "owner": "317eadce-631a-4429-a0bb-f19a7a517b4a",
+            "id": "eaa8bdb5-2e00-4767-b5a9-d2502efe2196",
+            "updated_at": "2021-04-06T16:30:35.394674+00:00",
+            "created_at": "2021-04-06T16:30:35.394674+00:00",
+            "last_accessed_at": "2021-04-06T16:30:35.394674+00:00",
+            "metadata": {
+              "size": 1234
+            }
+          }
+        },
+        "analyticsBucket": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "string"
+            },
+            "updated_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "namespaceMetadata": {
+          "type": "object",
+          "properties": {
+            "namespace": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "properties": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "namespace"
+          ]
+        },
+        "tableResult": {
+          "type": "object",
+          "properties": {
+            "metadata-location": {
+              "type": "string",
+              "nullable": true
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "metadata"
+          ]
+        }
+      }
+    }
+  }
+}
