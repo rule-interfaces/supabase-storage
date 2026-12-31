@@ -1,11 +1,10 @@
 # Notice
 
-`storage_v0_openapi.json` in this folder is Supabase's description of the API of Supabase Storage, copied from
-https://github.com/supabase/supabase at commit `b01941275b88`, where it stands at `apps/docs/spec/storage_v0_openapi.json`.
-It was copied on 26 December 2026; the file on `master` was then byte-identical. It is licensed under the Apache License 2.0,
-the text of which is in `LICENSE`, unchanged from that commit.
-
-The file was not changed: it is byte-identical to the one at that commit.
+`storage_v0_openapi.json` in this folder is Supabase's description of the API of Supabase Storage, copied unchanged
+from https://github.com/supabase/supabase, where it stands on `master` at `apps/docs/spec/storage_v0_openapi.json`.
+The weekly update (`.github/workflows/update.yml`) copies
+it again, from the address in `source.json`, so the history of the file says when its copy was made. It is licensed under the Apache License 2.0,
+the text of which is in `LICENSE`, unchanged from that repository; the update stops when that text changes.
 
 ## Corrections
 

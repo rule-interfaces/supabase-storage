@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/supabase/supabase/master/apps/docs/spec/storage_v0_openapi.json",
+    "file": "Tests/Fixtures/storage_v0_openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/supabase/supabase/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
