@@ -47,8 +47,9 @@ extension `Supabase.Storage.API Tests` {
         })
 
         let reply = try await Supabase.Storage.Path(api).object("avatars", "folder/cat.png").create(
-            .init(xUpsert: true),
-            .init(file: .init(name: "cat.png", type: try .init("image/png"), content: Self.bytes("PNG")), cacheControl: "3600")
+            file: .init(name: "cat.png", type: try .init("image/png"), content: Self.bytes("PNG")),
+            cacheControl: "3600",
+            xUpsert: true
         )
         let sent = try #require(asked.withLock { $0.first })
 
