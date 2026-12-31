@@ -123,7 +123,7 @@ extension SupabaseStorageContracts.API.Object.Sign {
 }
 
 extension SupabaseStorageContracts.API.Object.Sign.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CreateBucketNameRequest: Hashable, Sendable, JSON.Coded {
         public var path: String
         public var error: String?

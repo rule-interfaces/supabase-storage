@@ -169,7 +169,7 @@ extension SupabaseStorageContracts.API.Object.Request {
 }
 
 extension SupabaseStorageContracts.API.Object.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xRobotsTag: String?
         public var xUpsert: Bool?
 
@@ -199,7 +199,7 @@ extension SupabaseStorageContracts.API.Object.Request {
 }
 
 extension SupabaseStorageContracts.API.Object.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xRobotsTag: String?
 
         public init(xRobotsTag: String? = nil) {
@@ -363,7 +363,7 @@ extension SupabaseStorageContracts.API.Object.Reply {
 }
 
 extension SupabaseStorageContracts.API.Object.Reply {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var lastModified: String?
         public var contentLength: String?

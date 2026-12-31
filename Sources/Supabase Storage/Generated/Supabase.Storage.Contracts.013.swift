@@ -108,7 +108,7 @@ extension SupabaseStorageContracts.API.Object.Public {
 }
 
 extension SupabaseStorageContracts.API.Object.Public.Reply {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var lastModified: String?
         public var contentLength: String?

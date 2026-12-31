@@ -64,7 +64,7 @@ extension SupabaseStorageContracts.API.Object.Upload.Sign {
 }
 
 extension SupabaseStorageContracts.API.Object.Upload.Sign.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUpsert: Bool?
         public var xMetadata: String?
 
@@ -87,7 +87,7 @@ extension SupabaseStorageContracts.API.Object.Upload.Sign.Request {
 }
 
 extension SupabaseStorageContracts.API.Object.Upload.Sign.Request {
-    public struct UploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadHeaders: Hashable, HTTP.Header.Record {
         public var xRobotsTag: String?
 
         public init(xRobotsTag: String? = nil) {

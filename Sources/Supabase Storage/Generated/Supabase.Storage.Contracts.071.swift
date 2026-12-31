@@ -1,5 +1,7 @@
 public import Byte
 public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import Supabase_Storage_Types
 
@@ -21,17 +23,36 @@ extension Supabase.Storage.Path.Object.Item {
     }
 
     public func create(
-        _ headers: SupabaseStorageContracts.API.Object.Request.CreateHeaders,
-        _ request: SupabaseStorageContracts.API.Object.Request.Create
+        file: HTTP.Body.Multipart.File,
+        cacheControl: String? = nil,
+        contentType: String? = nil,
+        contentEncoding: String? = nil,
+        metadata: String? = nil,
+        xRobotsTag: String? = nil,
+        xUpsert: Bool? = nil
     ) async throws(Supabase.Storage.Failure) -> SupabaseStorageContracts.API.Object.Reply.Create {
-        try await self.contract.object.create(bucketName: self.bucketName, objectName: self.objectName, headers, request)
+        try await self.contract.object.create(
+            bucketName: self.bucketName,
+            objectName: self.objectName,
+            SupabaseStorageContracts.API.Object.Request.CreateHeaders(xRobotsTag: xRobotsTag, xUpsert: xUpsert),
+            SupabaseStorageContracts.API.Object.Request.Create(file: file, cacheControl: cacheControl, contentType: contentType, contentEncoding: contentEncoding, metadata: metadata)
+        )
     }
 
     public func update(
-        _ headers: SupabaseStorageContracts.API.Object.Request.UpdateHeaders,
-        _ request: SupabaseStorageContracts.API.Object.Request.Update
+        file: HTTP.Body.Multipart.File,
+        cacheControl: String? = nil,
+        contentType: String? = nil,
+        contentEncoding: String? = nil,
+        metadata: String? = nil,
+        xRobotsTag: String? = nil
     ) async throws(Supabase.Storage.Failure) -> SupabaseStorageContracts.API.Object.Reply.Update {
-        try await self.contract.object.update(bucketName: self.bucketName, objectName: self.objectName, headers, request)
+        try await self.contract.object.update(
+            bucketName: self.bucketName,
+            objectName: self.objectName,
+            SupabaseStorageContracts.API.Object.Request.UpdateHeaders(xRobotsTag: xRobotsTag),
+            SupabaseStorageContracts.API.Object.Request.Update(file: file, cacheControl: cacheControl, contentType: contentType, contentEncoding: contentEncoding, metadata: metadata)
+        )
     }
 
     public func delete(versionId: String? = nil) async throws(Supabase.Storage.Failure) -> SupabaseStorageContracts.API.Object.Reply.DeleteBucketNameObjectName {

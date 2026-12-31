@@ -194,7 +194,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var tusResumable: String
         public var uploadMetadata: String
         public var xUpsert: Bool?
@@ -214,7 +214,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Request {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Request {
-    public struct CreateUploadIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateUploadIdHeaders: Hashable, HTTP.Header.Record {
         public var tusResumable: String
         public var uploadMetadata: String
         public var xUpsert: Bool?
@@ -234,7 +234,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Request {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var tusResumable: String
         public var uploadOffset: Int64
         public var xUpsert: Bool?
@@ -250,7 +250,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Request {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var tusResumable: String
         public var uploadOffset: Int64
         public var xUpsert: Bool?
@@ -266,7 +266,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Request {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var tusResumable: String
 
         public init(tusResumable: String) {
@@ -276,7 +276,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Request {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Request {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var tusResumable: String
 
         public init(tusResumable: String) {
@@ -290,7 +290,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct CreateHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders2: Hashable, HTTP.Header.Record {
         public var location: String?
         public var uploadOffset: Int64?
         public var uploadExpires: String?
@@ -304,7 +304,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct OptionsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct OptionsHeaders: Hashable, HTTP.Header.Record {
         public var tusVersion: String?
         public var tusResumable: String?
         public var tusExtension: String?
@@ -320,7 +320,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct CreateUploadIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateUploadIdHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
         public var uploadOffset: Int64?
         public var uploadExpires: String?
@@ -334,7 +334,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var uploadOffset: Int64?
         public var uploadExpires: String?
 
@@ -346,7 +346,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var uploadOffset: Int64?
         public var uploadExpires: String?
 
@@ -358,7 +358,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var uploadOffset: Int64?
         public var uploadLength: Int64?
         public var uploadMetadata: String?
@@ -374,7 +374,7 @@ extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
 }
 
 extension SupabaseStorageContracts.API.Upload.Resumable.Reply {
-    public struct OptionsUploadIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct OptionsUploadIdHeaders: Hashable, HTTP.Header.Record {
         public var tusVersion: String?
         public var tusResumable: String?
         public var tusExtension: String?
