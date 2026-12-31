@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/storage_v0_openapi.json",
   "namespace": "Supabase.Storage",
   "module": "Supabase Storage",
   "operations": {
