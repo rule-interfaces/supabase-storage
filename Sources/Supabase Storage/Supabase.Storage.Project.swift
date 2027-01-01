@@ -1,7 +1,7 @@
 public import Supabase
 
 extension Supabase.Storage {
-    @frozen public struct Project: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Project: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
