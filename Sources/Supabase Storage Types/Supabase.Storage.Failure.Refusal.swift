@@ -40,13 +40,13 @@ extension Supabase.Storage.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Supabase.Storage.Failure.Explanation.coder.serialize(Supabase.Storage.Failure.Explanation(error: code, message: reason), into: &text)
+            text = try Supabase.Storage.Failure.Explanation.coder.serialize(Supabase.Storage.Failure.Explanation(error: code, message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
