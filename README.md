@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+The description states no body for an upload and no reply for a download. The generated code follows Supabase's server there and wherever else they differ, by the corrections in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Supabase Storage Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Supabase Storage` (library)
@@ -750,5 +754,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/storage_v0_openapi.json` is Supabase's own description, 108 operations, copied unchanged from [supabase/supabase](https://github.com/supabase/supabase/blob/b01941275b88/apps/docs/spec/storage_v0_openapi.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Supabase, which neither makes nor endorses it.
-
-The description states no body for an upload and no reply for a download. The generated code follows Supabase's server there and wherever else they differ, by the corrections in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Supabase Storage Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
