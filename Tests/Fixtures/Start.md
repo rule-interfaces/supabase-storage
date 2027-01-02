@@ -1,0 +1,1 @@
+The description states no body for an upload and no reply for a download. The generated code follows Supabase's server there and wherever else they differ, by the corrections in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Supabase Storage Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
